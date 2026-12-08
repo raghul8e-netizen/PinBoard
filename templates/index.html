@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PinBoard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">PinBoard</a>
+    <a class="btn" href="{{ url_for('add_pin') }}">+ Add Pin</a>
+  </header>
+
+  <main class="container">
+    <section class="masonry-grid" aria-label="Pins grid">
+      {% for pin in pins %}
+        <article class="pin-card">
+          <img src="{{ pin.image_url }}" alt="{{ pin.title }}" loading="lazy">
+          <div class="pin-body">
+            <h2 class="pin-title">{{ pin.title }}</h2>
+            {% if pin.description %}
+              <p class="pin-description">{{ pin.description }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

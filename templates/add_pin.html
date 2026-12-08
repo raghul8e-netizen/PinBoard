@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Pin · PinBoard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">PinBoard</a>
+    <a class="btn-secondary" href="{{ url_for('index') }}">Back to Grid</a>
+  </header>
+
+  <main class="form-wrapper">
+    <section class="form-card">
+      <h1>Add a New Pin</h1>
+
+      {% if error %}
+        <p class="error-banner" role="alert">{{ error }}</p>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('add_pin') }}" class="pin-form">
+        <div class="field">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value="{{ title or '' }}"
+            required
+            maxlength="100"
+            placeholder="e.g. Morning Espresso"
+          >
+        </div>
+
+        <div class="field">
+          <label for="image_url">Image URL</label>
+          <input
+            type="url"
+            id="image_url"
+            name="image_url"
+            value="{{ image_url or '' }}"
+            required
+            placeholder="https://example.com/photo.jpg"
+          >
+        </div>
+
+        <div class="field">
+          <label for="description">Description <span class="optional">(optional)</span></label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            maxlength="300"
+            placeholder="Add a short note about this image..."
+          >{{ description or '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-full">Save Pin</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
